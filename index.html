@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Te están mirando</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: black;
+      overflow: hidden;
+    }
+
+    video {
+      width: 100%;
+      height: 100vh;
+      object-fit: cover;
+    }
+
+    /* CONTENEDOR DE BOTONES */
+    #botonesCTA {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    /* ESTILO BASE BOTONES */
+    #botonesCTA button {
+      padding: 14px 32px;
+      background: transparent;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      border: 2px solid #ffc913;
+      border-radius: 40px;
+      cursor: pointer;
+
+      /* ESTADO INICIAL (OCULTO) */
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+
+      transition:
+        opacity 0.6s ease,
+        transform 0.6s ease,
+        background 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    /* CLASE PARA MOSTRAR */
+    #botonesCTA button.mostrar {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Hover (PC) */
+    #botonesCTA button:hover {
+      background: #ffc913;
+      color: black;
+      box-shadow: 0 8px 25px rgba(255,201,19,.6);
+    }
+
+    /* Active (móvil) */
+    #botonesCTA button:active {
+      background: #ffc913;
+      color: black;
+      transform: scale(0.97);
+    }
+
+    /* Botón sonido */
+    #btnSonido {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px 14px;
+      background: rgba(0,0,0,.6);
+      color: white;
+      font-size: 14px;
+      border: 1px solid white;
+      border-radius: 20px;
+      cursor: pointer;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+<video id="promoVideo" autoplay muted loop playsinline>
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+<button id="btnSonido" onclick="activarSonido()">🎧</button>
+
+<!-- BOTONES -->
+<div id="botonesCTA">
+  <button id="btnCatalogo"
+    onclick="window.location.href='https://enfoque360cali-ai.github.io/360/#portfolio'">
+    Ver catálogo
+  </button>
+
+  <button id="btnWhatsapp"
+    onclick="window.location.href='https://wa.me/573001234567?text=Hola,%20quiero%20más%20información'">
+    Contáctanos
+  </button>
+</div>
+
+<script>
+  const video = document.getElementById('promoVideo');
+  const btnSonido = document.getElementById('btnSonido');
+  const btnWhatsapp = document.getElementById('btnWhatsapp');
+  const btnCatalogo = document.getElementById('btnCatalogo');
+
+  // Contáctanos → 8 segundos
+  setTimeout(() => {
+    btnWhatsapp.classList.add('mostrar');
+  }, 8000);
+
+  // Ver catálogo → 9 segundos
+  setTimeout(() => {
+    btnCatalogo.classList.add('mostrar');
+  }, 9000);
+
+  // Activar sonido
+  function activarSonido() {
+    video.muted = false;
+    video.play();
+    btnSonido.style.display = 'none';
+  }
+</script>
+
+</body>
+</html>

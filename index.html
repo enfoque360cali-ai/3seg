@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Te están mirando</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: black;
+      overflow: hidden;
+    }
+
+    video {
+      width: 100%;
+      height: 100vh;
+      object-fit: cover;
+    }
+
+    /* Botón Contáctanos */
+   #btnWhatsapp {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 32px;
+  background: transparent;
+  color: white; /* color normal */
+  font-size: 18px;
+  font-weight: bold;
+  border: 2px solid #ffc913;
+  border-radius: 40px;
+  cursor: pointer;
+  display: none;
+  z-index: 10;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.2s ease;
+}
+
+/* Hover (PC) */
+#btnWhatsapp:hover {
+  background: #ffc913;
+  color: black; /* ← CAMBIO AQUÍ */
+  box-shadow: 0 8px 25px rgba(255,122,0,.6);
+}
+
+/* Active (móvil) */
+#btnWhatsapp:active {
+  background: #ffc913;
+  color: black; /* también en móvil */
+  transform: translateX(-50%) scale(0.97);
+}
+
+
+    /* Botón sonido */
+    #btnSonido {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px 14px;
+      background: rgba(0,0,0,.6);
+      color: white;
+      font-size: 14px;
+      border: 1px solid white;
+      border-radius: 20px;
+      cursor: pointer;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+<video id="promoVideo" autoplay muted loop playsinline>
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+<button id="btnSonido" onclick="activarSonido()">🎧</button>
+
+<button id="btnWhatsapp"
+  onclick="window.location.href='https://wa.me/573001234567?text=Hola,%20quiero%20más%20información'">
+  Contáctanos
+</button>
+
+<script>
+  const video = document.getElementById('promoVideo');
+  const btnWhatsapp = document.getElementById('btnWhatsapp');
+  const btnSonido = document.getElementById('btnSonido');
+
+  // Mostrar botón de WhatsApp a los 8 segundos
+  setTimeout(() => {
+    btnWhatsapp.style.display = 'block';
+  }, 8000);
+
+  // Activar sonido con interacción del usuario
+  function activarSonido() {
+    video.muted = false;
+    video.play();
+    btnSonido.style.display = 'none'; // opcional: ocultar botón
+  }
+</script>
+
+</body>
+</html>
